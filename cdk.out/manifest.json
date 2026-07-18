@@ -1,0 +1,293 @@
+{
+  "version": "40.0.0",
+  "artifacts": {
+    "dev-network-stack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "dev-network-stack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "dev-network-stack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://995739391961/ap-south-1",
+      "properties": {
+        "templateFile": "dev-network-stack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-deploy-role-995739391961-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-cfn-exec-role-995739391961-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-995739391961-ap-south-1/55a9b933e9a595dbbad928667d6d143f8ab49b61d3e0b276a3442b78a713901d.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "dev-network-stack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-lookup-role-995739391961-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "dev-network-stack.assets"
+      ],
+      "metadata": {
+        "/dev-network-stack/DemoVpc": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "ipAddresses": "*",
+              "maxAzs": "*",
+              "natGateways": "*",
+              "subnetConfiguration": [
+                {
+                  "name": "*",
+                  "subnetType": "Public",
+                  "cidrMask": "*"
+                }
+              ],
+              "vpcName": "*"
+            }
+          }
+        ],
+        "/dev-network-stack/DemoVpc/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpc1AD7511C"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet1": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet1/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet1SubnetD6E21635"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet1/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet1RouteTableB7F35065"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet1/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet1RouteTableAssociation2CC1292B"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet1/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet1DefaultRouteA821E0C9"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet2": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "availabilityZone": "*",
+              "vpcId": "*",
+              "cidrBlock": "*",
+              "mapPublicIpOnLaunch": true,
+              "ipv6CidrBlock": "*",
+              "assignIpv6AddressOnCreation": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {}
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet2/Subnet": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet2Subnet3A27B402"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet2/RouteTable": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet2RouteTableACB74942"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet2/RouteTableAssociation": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet2RouteTableAssociationCC7F7582"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/PublicSubnetSubnet2/DefaultRoute": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcPublicSubnetSubnet2DefaultRoute93D6CCE9"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/IGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcIGWA39C3A20"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/VPCGW": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcVPCGW49915943"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/RestrictDefaultSecurityGroupCustomResource": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": "*"
+          }
+        ],
+        "/dev-network-stack/DemoVpc/RestrictDefaultSecurityGroupCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoVpcRestrictDefaultSecurityGroupCustomResource7BB7561F"
+          }
+        ],
+        "/dev-network-stack/Custom::VpcRestrictDefaultSGCustomResourceProvider": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+            "data": true
+          }
+        ],
+        "/dev-network-stack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+          }
+        ],
+        "/dev-network-stack/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E"
+          }
+        ],
+        "/dev-network-stack/DemoSecurityGroup": [
+          {
+            "type": "aws:cdk:analytics:construct",
+            "data": {
+              "vpc": "*",
+              "allowAllOutbound": true,
+              "description": "*"
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*",
+                "*"
+              ]
+            }
+          },
+          {
+            "type": "aws:cdk:analytics:method",
+            "data": {
+              "addIngressRule": [
+                {
+                  "canInlineRule": true,
+                  "connections": "*",
+                  "uniqueId": "*"
+                },
+                {},
+                "*",
+                "*"
+              ]
+            }
+          }
+        ],
+        "/dev-network-stack/DemoSecurityGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DemoSecurityGroupA88C9F8E"
+          }
+        ],
+        "/dev-network-stack/VpcId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "VpcId"
+          }
+        ],
+        "/dev-network-stack/SecurityGroupId": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SecurityGroupId"
+          }
+        ],
+        "/dev-network-stack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/dev-network-stack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/dev-network-stack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "dev-network-stack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}
