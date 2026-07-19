@@ -11,13 +11,12 @@ app = cdk.App()
 # GitHub Configuration
 ###############################################################
 
-GITHUB_OWNER = "YOUR_GITHUB_USERNAME"
+GITHUB_OWNER = "anu234anu"
 
-GITHUB_REPOSITORY = "YOUR_REPOSITORY_NAME"
+GITHUB_REPOSITORY = "aws_cdk"
 
 CODESTAR_CONNECTION_ARN = (
-    "arn:aws:codestar-connections:eu-north-1:YOUR_ACCOUNT_ID:"
-    "connection/YOUR_CONNECTION_ID"
+    "arn:aws:codeconnections:ap-south-1:995739391961:connection/17711496-ee44-42a1-969d-913c0d0d3263"
 )
 
 ###############################################################
