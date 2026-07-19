@@ -1,28 +1,85 @@
 #!/usr/bin/env python3
-import os
 
 import aws_cdk as cdk
 
-from aws_cdk_demo.aws_cdk_demo_stack import AwsCdkDemoStack
-
+from config.settings import ENVIRONMENTS
+from stacks.pipeline_stack import PipelineStack
 
 app = cdk.App()
-AwsCdkDemoStack(app, "AwsCdkDemoStack",
-    # If you don't specify 'env', this stack will be environment-agnostic.
-    # Account/Region-dependent features and context lookups will not work,
-    # but a single synthesized template can be deployed anywhere.
 
-    # Uncomment the next line to specialize this stack for the AWS Account
-    # and Region that are implied by the current CLI configuration.
+###############################################################
+# GitHub Configuration
+###############################################################
 
-    env=cdk.Environment(account=os.getenv('CDK_DEFAULT_ACCOUNT'), region=os.getenv('CDK_DEFAULT_REGION')),
+GITHUB_OWNER = "anu234anu"
 
-    # Uncomment the next line if you know exactly what Account and Region you
-    # want to deploy the stack to. */
+GITHUB_REPOSITORY = "aws_cdk"
 
-    #env=cdk.Environment(account='123456789012', region='us-east-1'),
+CODESTAR_CONNECTION_ARN = (
+    "arn:aws:codeconnections:ap-south-1:995739391961:connection/17711496-ee44-42a1-969d-913c0d0d3263"
+)
 
-    # For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html
-    )
+###############################################################
+# Dev Pipeline
+###############################################################
+
+PipelineStack(
+    app,
+    "DevPipelineStack",
+
+    github_owner=GITHUB_OWNER,
+
+    github_repo=GITHUB_REPOSITORY,
+
+    github_branch="dev",
+
+    codestar_connection_arn=CODESTAR_CONNECTION_ARN,
+
+    environment_name="dev",
+
+    env=ENVIRONMENTS["dev"]["env"]
+)
+
+###############################################################
+# Stage Pipeline
+###############################################################
+
+PipelineStack(
+    app,
+    "StagePipelineStack",
+
+    github_owner=GITHUB_OWNER,
+
+    github_repo=GITHUB_REPOSITORY,
+
+    github_branch="stage",
+
+    codestar_connection_arn=CODESTAR_CONNECTION_ARN,
+
+    environment_name="stage",
+
+    env=ENVIRONMENTS["stage"]["env"]
+)
+
+###############################################################
+# Production Pipeline
+###############################################################
+
+PipelineStack(
+    app,
+    "ProductionPipelineStack",
+
+    github_owner=GITHUB_OWNER,
+
+    github_repo=GITHUB_REPOSITORY,
+
+    github_branch="main",
+
+    codestar_connection_arn=CODESTAR_CONNECTION_ARN,
+
+    environment_name="prod",
+
+    env=ENVIRONMENTS["prod"]["env"]
+)
 
 app.synth()

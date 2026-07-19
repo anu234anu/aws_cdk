@@ -1,0 +1,524 @@
+{
+  "version": "40.0.0",
+  "artifacts": {
+    "assembly-DevPipelineStack-dev-ApplicationStage": {
+      "type": "cdk:cloud-assembly",
+      "properties": {
+        "directoryName": "assembly-DevPipelineStack-dev-ApplicationStage",
+        "displayName": "DevPipelineStack/dev-ApplicationStage"
+      }
+    },
+    "assembly-StagePipelineStack-stage-ApplicationStage": {
+      "type": "cdk:cloud-assembly",
+      "properties": {
+        "directoryName": "assembly-StagePipelineStack-stage-ApplicationStage",
+        "displayName": "StagePipelineStack/stage-ApplicationStage"
+      }
+    },
+    "assembly-ProductionPipelineStack-prod-ApplicationStage": {
+      "type": "cdk:cloud-assembly",
+      "properties": {
+        "directoryName": "assembly-ProductionPipelineStack-prod-ApplicationStage",
+        "displayName": "ProductionPipelineStack/prod-ApplicationStage"
+      }
+    },
+    "DevPipelineStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "DevPipelineStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "DevPipelineStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://995739391961/ap-south-1",
+      "properties": {
+        "templateFile": "DevPipelineStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-deploy-role-995739391961-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-cfn-exec-role-995739391961-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-995739391961-ap-south-1/585b0e1fd112fe64d87d05c6ea63331fb74289d2bec3938d4d921b04d9abe555.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "DevPipelineStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-lookup-role-995739391961-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "DevPipelineStack.assets"
+      ],
+      "metadata": {
+        "/DevPipelineStack/dev-Pipeline/Pipeline/ArtifactsBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineArtifactsBucket781BA0AC"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/ArtifactsBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineArtifactsBucketPolicy2325B01C"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineRoleEF42FBF4"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineRoleDefaultPolicy365D63E3"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipeline1822A77C"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Source/YOUR_GITHUB_USERNAME_YOUR_REPOSITORY_NAME/CodePipelineActionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineSourceYOURGITHUBUSERNAMEYOURREPOSITORYNAMECodePipelineActionRole314CF801"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Source/YOUR_GITHUB_USERNAME_YOUR_REPOSITORY_NAME/CodePipelineActionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineSourceYOURGITHUBUSERNAMEYOURREPOSITORYNAMECodePipelineActionRoleDefaultPolicyD7C6FF6B"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineBuildSynthCdkBuildProjectRoleB2C41656"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineBuildSynthCdkBuildProjectRoleDefaultPolicy0338CB69"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineBuildSynthCdkBuildProjectA444CC05"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/CodeBuildActionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineCodeBuildActionRoleB026ECD4"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/CodeBuildActionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineCodeBuildActionRoleDefaultPolicyEE50A09A"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/UpdatePipeline/SelfMutation/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineUpdatePipelineSelfMutationRoleC82182BA"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/UpdatePipeline/SelfMutation/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineUpdatePipelineSelfMutationRoleDefaultPolicyC509A981"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/UpdatePipeline/SelfMutation/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineUpdatePipelineSelfMutation5DC42808"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Assets/FileRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineAssetsFileRoleDCE43B4F"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Assets/FileRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineAssetsFileRoleDefaultPolicy5FA4E07D"
+          }
+        ],
+        "/DevPipelineStack/dev-Pipeline/Assets/FileAsset1/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "devPipelineAssetsFileAsset1AD627034"
+          }
+        ],
+        "/DevPipelineStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/DevPipelineStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/DevPipelineStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "DevPipelineStack"
+    },
+    "StagePipelineStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "StagePipelineStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "StagePipelineStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://995739391961/ap-south-1",
+      "properties": {
+        "templateFile": "StagePipelineStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-deploy-role-995739391961-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-cfn-exec-role-995739391961-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-995739391961-ap-south-1/b2af7a3d2b1cae4e68eeecc5e4572f42a4d871ffe8815bae32339c053ea8faab.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "StagePipelineStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-lookup-role-995739391961-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "StagePipelineStack.assets"
+      ],
+      "metadata": {
+        "/StagePipelineStack/stage-Pipeline/Pipeline/ArtifactsBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineArtifactsBucket9C6962D8"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/ArtifactsBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineArtifactsBucketPolicy749927FC"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineRole585B8FE2"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineRoleDefaultPolicy86E1C992"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipeline24868705"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Source/YOUR_GITHUB_USERNAME_YOUR_REPOSITORY_NAME/CodePipelineActionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineSourceYOURGITHUBUSERNAMEYOURREPOSITORYNAMECodePipelineActionRole0B259A56"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Source/YOUR_GITHUB_USERNAME_YOUR_REPOSITORY_NAME/CodePipelineActionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineSourceYOURGITHUBUSERNAMEYOURREPOSITORYNAMECodePipelineActionRoleDefaultPolicyDE73C44A"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineBuildSynthCdkBuildProjectRole3DCC054A"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineBuildSynthCdkBuildProjectRoleDefaultPolicy88C3AF07"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineBuildSynthCdkBuildProjectF95B0617"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/CodeBuildActionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineCodeBuildActionRole6A350F84"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/CodeBuildActionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineCodeBuildActionRoleDefaultPolicyA910E34C"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/UpdatePipeline/SelfMutation/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineUpdatePipelineSelfMutationRole9878FCF1"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/UpdatePipeline/SelfMutation/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineUpdatePipelineSelfMutationRoleDefaultPolicyB0458ECA"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/UpdatePipeline/SelfMutation/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineUpdatePipelineSelfMutation8514136C"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Assets/FileRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineAssetsFileRole49F521E3"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Assets/FileRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineAssetsFileRoleDefaultPolicyA52C464F"
+          }
+        ],
+        "/StagePipelineStack/stage-Pipeline/Assets/FileAsset1/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "stagePipelineAssetsFileAsset1CA5F52E2"
+          }
+        ],
+        "/StagePipelineStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/StagePipelineStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/StagePipelineStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "StagePipelineStack"
+    },
+    "ProductionPipelineStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "ProductionPipelineStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "ProductionPipelineStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://995739391961/ap-south-1",
+      "properties": {
+        "templateFile": "ProductionPipelineStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-deploy-role-995739391961-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-cfn-exec-role-995739391961-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-995739391961-ap-south-1/515daf6538e218a3899206f9478125e02792a30fa5c7935b067fc83486407c97.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "ProductionPipelineStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::995739391961:role/cdk-hnb659fds-lookup-role-995739391961-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "ProductionPipelineStack.assets"
+      ],
+      "metadata": {
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/ArtifactsBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineArtifactsBucket6095D9C2"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/ArtifactsBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineArtifactsBucketPolicy7DF562BC"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineRoleD6C5FC3A"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineRoleDefaultPolicy4EBA4406"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineF9076F1E"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Source/YOUR_GITHUB_USERNAME_YOUR_REPOSITORY_NAME/CodePipelineActionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineSourceYOURGITHUBUSERNAMEYOURREPOSITORYNAMECodePipelineActionRole3205DAF6"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Source/YOUR_GITHUB_USERNAME_YOUR_REPOSITORY_NAME/CodePipelineActionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineSourceYOURGITHUBUSERNAMEYOURREPOSITORYNAMECodePipelineActionRoleDefaultPolicy2E46BD29"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineBuildSynthCdkBuildProjectRoleA3CF3FFE"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineBuildSynthCdkBuildProjectRoleDefaultPolicy61B1D59F"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/Build/Synth/CdkBuildProject/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineBuildSynthCdkBuildProjectBE960014"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Pipeline/prod-ApplicationStage/PromoteToProduction/CodePipelineActionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineprodApplicationStagePromoteToProductionCodePipelineActionRoleFA7E4CDC"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/CodeBuildActionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineCodeBuildActionRole8DB0CDD9"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/CodeBuildActionRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineCodeBuildActionRoleDefaultPolicy1DFE3829"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/UpdatePipeline/SelfMutation/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineUpdatePipelineSelfMutationRoleB287E4C1"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/UpdatePipeline/SelfMutation/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineUpdatePipelineSelfMutationRoleDefaultPolicy8252BC9C"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/UpdatePipeline/SelfMutation/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineUpdatePipelineSelfMutation855A561C"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Assets/FileRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineAssetsFileRole12693181"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Assets/FileRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineAssetsFileRoleDefaultPolicyCD3D34EC"
+          }
+        ],
+        "/ProductionPipelineStack/prod-Pipeline/Assets/FileAsset1/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "prodPipelineAssetsFileAsset136378178"
+          }
+        ],
+        "/ProductionPipelineStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/ProductionPipelineStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/ProductionPipelineStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "ProductionPipelineStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}
